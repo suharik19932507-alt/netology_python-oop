@@ -8,8 +8,8 @@ class Student:
         self.grades = {}
 
     def rate_lecturer(self, lecturer, course, grade):
-        if (isinstance(lecturer, Lecturer) 
-                and course in self.courses_in_progress 
+        if (isinstance(lecturer, Lecturer)
+                and course in self.courses_in_progress
                 and course in lecturer.courses_attached):
             if 1 <= grade <= 10:
                 if course in lecturer.grades:
@@ -69,8 +69,8 @@ class Lecturer(Mentor):
 
 class Reviewer(Mentor):
     def rate_hw(self, student, course, grade):
-        if (isinstance(student, Student) 
-                and course in self.courses_attached 
+        if (isinstance(student, Student)
+                and course in self.courses_attached
                 and course in student.courses_in_progress):
             if course in student.grades:
                 student.grades[course].append(grade)
@@ -164,3 +164,15 @@ avg_lec_py = avg_lecturer_grade(all_lecturers, 'Python')
 
 print(f"Средняя оценка студентов по курсу Python: {avg_st_py:.1f}")
 print(f"Средняя оценка лекторов по курсу Python: {avg_lec_py:.1f}")
+# Проверка отказов
+print("\n=== ПРОВЕРКА ОТКАЗОВ ===")
+
+# Ошибка по роли
+print("1. Попытка выставить оценку лектору проверяющим:")
+res_role = reviewer1.rate_hw(lecturer1, 'Python', 10)
+print(f"Результат: {res_role}")
+
+# Ошибка по курсу
+print("\n2. Попытка выставить оценку за курс, которого нет у студента:")
+res_course = reviewer1.rate_hw(student1, 'Java', 10)
+print(f"Результат: {res_course}")
